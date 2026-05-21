@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+
+  --color-primary: #1677FF;
+  --color-primary-active: #0958d9;
+  --color-primary-hover: #4096ff;
+  --color-primary-foreground: #ffffff;
+  
+  --color-success: #52c41a;
+  --color-warning: #fa8c16;
+  --color-danger: #ff4d4f;
+  --color-info: #1677FF;
+
+  /* Trust Levels - Retain original colors but normalized slightly for AntD */
+  --color-central: #cf1322;
+  --color-provincial: #d46b08;
+  --color-city: #d48806;
+  --color-county: #389e0d;
+  --color-media: #0958d9;
+  --color-unverified: #8c8c8c;
+}
+
+@layer base {
+  body {
+    @apply bg-[#F5F7FA] text-[#000000D9] antialiased;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5715;
+  }
+}
+
+.glass-header {
+  @apply sticky top-0 z-40 w-full border-b border-[#F0F0F0] bg-white;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-2 text-[14px] leading-[22px] transition-colors rounded-[8px] mx-2 mb-1 cursor-pointer;
+}
+
+.sidebar-item-active {
+  @apply bg-[#E6F4FF] text-[#1677FF] font-medium;
+}
+
+.sidebar-item-inactive {
+  @apply text-[#000000D9] hover:bg-[#F5F5F5];
+}
+
+.card-base {
+  @apply bg-white border border-[#F0F0F0] rounded-[8px] overflow-hidden shadow-[0_1px_2px_0_rgba(0,0,0,0.03),0_1px_6px_-1px_rgba(0,0,0,0.02),0_2px_4px_0_rgba(0,0,0,0.02)];
+}
+
+.sidebar-heading {
+  @apply px-6 pt-4 pb-2 text-[12px] font-medium text-[#00000073] mt-2;
+}
+
+.status-badge {
+  @apply px-2 py-0.5 rounded-[4px] text-[12px] leading-[20px] font-medium inline-flex items-center gap-1 border;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
